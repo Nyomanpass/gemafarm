@@ -3186,6 +3186,36 @@ td,
   max-width: 1280px;
   border-radius: 0;
 }
+/* Menu mobile terbuka: bar header ikut solid supaya tidak setengah tembus
+   pandang di atas foto hero, dan isi halaman di bawahnya diredupkan.
+   Warna solid dipasang di .navbar, bukan di header: .nav-backdrop punya
+   z-index negatif sehingga menimpa latar header, tapi tetap di bawah
+   isinya. */
+.nav-open .navbar {
+  background: #fff;
+  backdrop-filter: none;
+}
+/* backdrop-filter pada header menjadikannya containing block, sehingga
+   .nav-backdrop yang position:fixed ikut terkurung di dalam kotak header
+   dan tidak menutupi seluruh layar. Dimatikan selama menu terbuka. */
+.nav-redesign.nav-open {
+  backdrop-filter: none;
+}
+.nav-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #0f2a1a59;
+  animation: nav-backdrop-in 0.25s ease;
+}
+@keyframes nav-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
 .nav-light .nav-brand-note {
   border-color: #ffffff50;
 }

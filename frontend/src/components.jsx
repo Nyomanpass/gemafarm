@@ -95,7 +95,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const toggleRef = useRef(null);
   const { pathname } = useLocation();
-  const light = !scrolled && ["/", "/about", "/products", "/farm-experience", "/gallery", "/stories", "/contact"].includes(pathname);
+  const light = !scrolled && !open && ["/", "/about", "/products", "/farm-experience", "/gallery", "/stories", "/contact"].includes(pathname);
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 0);
@@ -112,7 +112,12 @@ export function Navbar() {
       }
     };
     document.addEventListener("keydown", close);
-    return () => document.removeEventListener("keydown", close);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", close);
+      document.body.style.overflow = previousOverflow;
+    };
   }, [open]);
   return (
     <header
@@ -150,32 +155,44 @@ export function Navbar() {
         </button>
       </nav>
       {open && (
-        <nav
-          className="mobile-nav"
-          id="mobile-nav"
-          aria-label="Navigasi mobile"
-        >
-          <p className="mobile-nav-label">JELAJAHI GEMA FARM</p>
-          <div className="mobile-nav-links">
-            {links.map(([to, label]) => (
-              <NavLink key={to} to={to} end={to === "/"}>
-                {label}
-                <Leaf size={16} aria-hidden="true" />
-              </NavLink>
-            ))}
-          </div>
-          <div className="mobile-nav-footer">
-            <p>
-              Dari kebun,
-              <br />
-              untuk cerita yang baik.
-            </p>
-            <Button to="/contact">
-              <MessageCircle size={17} />
-              Hubungi Kami
-            </Button>
-          </div>
-        </nav>
+        <>
+          <nav
+            className="mobile-nav"
+            id="mobile-nav"
+            aria-label="Navigasi mobile"
+          >
+            <p className="mobile-nav-label">JELAJAHI GEMA FARM</p>
+            <div className="mobile-nav-links">
+              {links.map(([to, label]) => (
+                <NavLink
+                  key={to}
+                  to={to}
+                  end={to === "/"}
+                  onClick={() => setOpen(false)}
+                >
+                  {label}
+                  <Leaf size={16} aria-hidden="true" />
+                </NavLink>
+              ))}
+            </div>
+            <div className="mobile-nav-footer">
+              <p>
+                Dari kebun,
+                <br />
+                untuk cerita yang baik.
+              </p>
+              <Button to="/contact" onClick={() => setOpen(false)}>
+                <MessageCircle size={17} />
+                Hubungi Kami
+              </Button>
+            </div>
+          </nav>
+          <div
+            className="nav-backdrop"
+            onClick={() => setOpen(false)}
+            aria-hidden="true"
+          />
+        </>
       )}
     </header>
   );
