@@ -685,6 +685,41 @@ p {
   color: #a8c98a25;
   transform: rotate(25deg);
 }
+.sponsors-copy {
+  margin-inline: auto;
+}
+.sponsor-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 30px 70px;
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.sponsor-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 86px;
+  padding-inline: 10px;
+}
+.sponsor-item img {
+  height: var(--logo-height, 56px);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.55;
+  transition:
+    filter 0.4s,
+    opacity 0.4s;
+}
+.sponsor-item:hover img {
+  filter: grayscale(0);
+  opacity: 1;
+}
 .footer {
   background: #123421;
   color: white;
@@ -2270,6 +2305,17 @@ td strong {
   }
   .story-card .photo {
     max-height: 300px;
+  }
+  .sponsor-grid {
+    gap: 22px 40px;
+    margin-top: 36px;
+  }
+  .sponsor-item {
+    min-height: 68px;
+  }
+  .sponsor-item img {
+    height: calc(var(--logo-height, 56px) * 0.78);
+    opacity: 0.7;
   }
   .partnership {
     flex-direction: column;

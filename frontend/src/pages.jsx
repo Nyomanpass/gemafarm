@@ -28,6 +28,7 @@ import {
   ProgramCard,
   Values,
   Partnership,
+  Sponsors,
   PageHero,
   SampleNote,
   Empty,
@@ -293,6 +294,7 @@ export function Home() {
           ))}
         </div>
       </section>
+      <Sponsors />
       <Partnership />
     </>
   );

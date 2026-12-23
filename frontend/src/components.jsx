@@ -292,6 +292,62 @@ export function Partnership() {
     </section>
   );
 }
+// Logo sponsor ditampilkan abu-abu agar seragam, warna asli muncul saat hover.
+// `height` disetel per logo supaya bobot visualnya seimbang meski rasionya beda.
+const sponsors = [
+  {
+    name: "Aqua Pearls",
+    logo: "/images/sponsor-aqua-pearls.webp",
+    width: 279,
+    height: 240,
+    display: 76,
+  },
+  {
+    name: "Green School Foundation",
+    logo: "/images/sponsor-green-school.webp",
+    width: 571,
+    height: 240,
+    display: 58,
+  },
+  {
+    name: "BWT Best Water Technology",
+    logo: "/images/sponsor-bwt.webp",
+    width: 560,
+    height: 240,
+    display: 54,
+  },
+];
+export function Sponsors() {
+  return (
+    <section className="bg-cream">
+      <div className="container section sponsors">
+        <div className="text-center">
+          <Eyebrow>GROWING TOGETHER</Eyebrow>
+          <h2>Didukung oleh mitra kerja sama.</h2>
+          <p className="section-copy sponsors-copy">
+            Terima kasih kepada lembaga dan usaha yang tumbuh bersama Gema Farm
+            dalam merawat kebun dan program edukasinya.
+          </p>
+        </div>
+        <ul className="sponsor-grid">
+          {sponsors.map((x) => (
+            <li key={x.name} className="sponsor-item">
+              <img
+                src={x.logo}
+                alt={x.name}
+                width={x.width}
+                height={x.height}
+                loading="lazy"
+                decoding="async"
+                style={{ "--logo-height": `${x.display}px` }}
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
 export function PageHero({
   eyebrow,
   title,
